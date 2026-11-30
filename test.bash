@@ -54,6 +54,7 @@ cd "$test_dir"
 ./test_fixed_v1.3.1.bash nobuild "$repo_dir" &
 ./test_fixed_v1.3.2.bash nobuild "$repo_dir" &
 ./test_fixed_v1.3.4.bash nobuild "$repo_dir" &
+./test_fixed_v1.3.5.bash nobuild "$repo_dir" &
 
 wait 
 

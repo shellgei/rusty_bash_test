@@ -18,13 +18,12 @@ tmp=/tmp/$$
 [ "$1" == "nobuild" ] || cargo build || err $LINENO
 cd "$test_dir"
 
-res=$($com <<< '((a=0, a++, a<1))')
-[ $? -eq 1 ] || err $LINENO
+res=$($com <<< "echo $'\U0000'$'\U0001\U0002\U0000'" | xxd -ps)
+[ "$res" = "01020a" ] || err $LINENO
 
-res=$($com <<< 'a=0; ((a++, a<1))')
-[ $? -eq 1 ] || err $LINENO
+res=$($com <<< 'printf "\%d" 1')
+[ "$res" = '\1' ] || err $LINENO
 
 rm -f $tmp-*
 echo $0 >> ./ok
 exit
-
