@@ -61,16 +61,16 @@ b=$(cd ; compgen -f . | wc -l )
 res=$($com <<< 'cd ; compgen -f . | wc -l')
 [ "$res" = "$b" ] || err $LINENO
 
-if [ ! -e ~/tmp/a/b ] ; then 
+if [ ! -e ~/tmp/adir/bbid ] ; then 
 	res=$($com <<< '
-	mkdir -p ~/tmp/a/b
-	touch ~/tmp/a/b/c
-	compgen -f -X "" -- "~/tmp/a/b/c"
-	rm ~/tmp/a/b/c
-	rmdir -p ~/tmp/a/b
-	rmdir -p ~/tmp/a
+	mkdir -p ~/tmp/adir/bdir
+	touch ~/tmp/adir/bdir/c
+	compgen -f -X "" -- "~/tmp/adir/bdir/c"
+	rm ~/tmp/adir/bdir/c
+	rmdir -p ~/tmp/adir/b
+	rmdir -p ~/tmp/adir
 	' ) 2> /dev/null
-	[ "$res" = "~/tmp/a/b/c" ] || err $LINENO
+	[ "$res" = "~/tmp/adir/bdir/c" ] || err $LINENO
 fi
 
 res=$($com << 'EOF'
