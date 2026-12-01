@@ -24,6 +24,9 @@ res=$($com <<< "echo $'\U0000'$'\U0001\U0002\U0000'" | xxd -ps)
 res=$($com <<< 'printf "\%d" 1')
 [ "$res" = '\1' ] || err $LINENO
 
+res=$($com <<< 'printf "\U0038"')
+[ "$res" = '8' ] || err $LINENO
+
 rm -f $tmp-*
 echo $0 >> ./ok
 exit
