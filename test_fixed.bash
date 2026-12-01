@@ -27,6 +27,9 @@ res=$($com <<< 'printf "\%d" 1')
 res=$($com <<< 'printf "\U0038"')
 [ "$res" = '8' ] || err $LINENO
 
+res=$($com <<< 'printf "\x38"')
+[ "$res" = '8' ] || err $LINENO
+
 rm -f $tmp-*
 echo $0 >> ./ok
 exit
