@@ -42,6 +42,18 @@ res=$($com <<< "eval echo $'\x2A'")
 res=$($com <<< "eval \"echo $'\x2A'\"")
 [ "$res" = '*' ] || err $LINENO
 
+res=$($com <<< 'printf "\x80" | xxd -ps')
+[ "$res" = '80' ] || err $LINENO
+
+res=$($com <<< 'LC_ALL=fr_FR.ISO8859-1 printf "\x80" | xxd -ps')
+[ "$res" = '80' ] || err $LINENO
+
+res=$($com <<< 'LC_ALL=fr_FR.ISO8859-1 printf "\U80" | xxd -ps')
+[ "$res" = '80' ] || err $LINENO
+
+res=$($com <<< 'LC_CTYPE=fr_FR.ISO8859-1 printf "\U80" | xxd -ps')
+[ "$res" = '80' ] || err $LINENO
+
 rm -f $tmp-*
 echo $0 >> ./ok
 exit
