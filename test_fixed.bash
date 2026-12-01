@@ -30,6 +30,10 @@ res=$($com <<< 'printf "\U0038"')
 res=$($com <<< 'printf "\x38"')
 [ "$res" = '8' ] || err $LINENO
 
+
+res=$($com <<< 'printf "\x19" | xxd -ps')
+[ "$res" = '19' ] || err $LINENO
+
 rm -f $tmp-*
 echo $0 >> ./ok
 exit
