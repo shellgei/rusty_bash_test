@@ -51,7 +51,7 @@ res=$($com <<< 'LC_ALL=fr_FR.ISO8859-1 printf "\x80" | xxd -ps')
 res=$($com <<< 'LC_ALL=fr_FR.ISO8859-1 printf "\U80" | xxd -ps')
 [ "$res" = '80' ] || err $LINENO
 
-if [ "$(uname)" = "Linux" ]
+if [ "$(uname)" = "Linux" ] ; then
 	res=$($com <<< 'LC_CTYPE=fr_FR.ISO8859-1 printf "\U80" | xxd -ps')
 	[ "$res" = '80' ] || err $LINENO
 fi
@@ -67,6 +67,7 @@ res=$($com <<< "echo $'\U79999999' | xxd -ps")
 
 res=$($com <<< "printf '\uff'")
 [ "$res" = 'ÿ' ] || err $LINENO
+
 
 rm -f $tmp-*
 echo $0 >> ./ok
