@@ -54,6 +54,18 @@ res=$($com <<< 'LC_ALL=fr_FR.ISO8859-1 printf "\U80" | xxd -ps')
 res=$($com <<< 'LC_CTYPE=fr_FR.ISO8859-1 printf "\U80" | xxd -ps')
 [ "$res" = '80' ] || err $LINENO
 
+res=$($com <<< "echo $'\Ufffffffe' | xxd -ps")
+[ "$res" = '0a' ] || err $LINENO
+
+res=$($com <<< "echo $'\U80000000' | xxd -ps")
+[ "$res" = '0a' ] || err $LINENO
+
+res=$($com <<< "echo $'\U79999999' | xxd -ps")
+[ "$res" = 'fdb9a699a6990a' ] || err $LINENO
+
+res=$($com <<< "printf '\uff'")
+[ "$res" = 'ÿ' ] || err $LINENO
+
 rm -f $tmp-*
 echo $0 >> ./ok
 exit
