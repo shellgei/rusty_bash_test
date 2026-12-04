@@ -66,6 +66,19 @@ res=$($com <<< "echo $'\U79999999' | xxd -ps")
 res=$($com <<< "printf '\uff'")
 [ "$res" = 'ÿ' ] || err $LINENO
 
+
+res=$($com << 'EOF'
+a=$'\303\251' ; echo ${#a}
+EOF
+)
+[ "$res" = '1' ] || err $LINENO
+
+res=$($com << 'EOF'
+a=$'\303'$'\251' ; echo ${#a}
+EOF
+)
+[ "$res" = '1' ] || err $LINENO
+
 rm -f $tmp-*
 echo $0 >> ./ok
 exit
