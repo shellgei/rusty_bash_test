@@ -68,6 +68,8 @@ res=$($com <<< "echo $'\U79999999' | xxd -ps")
 res=$($com <<< "printf '\uff'")
 [ "$res" = 'ÿ' ] || err $LINENO
 
+res=$($com <<< "printf '%b\n' '\303\251'")
+[ "$res" = 'é' ] || err $LINENO
 
 rm -f $tmp-*
 echo $0 >> ./ok
