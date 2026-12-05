@@ -71,6 +71,21 @@ res=$($com <<< "printf '\uff'")
 res=$($com <<< "printf '%b\n' '\303\251'")
 [ "$res" = 'é' ] || err $LINENO
 
+res=$($com << 'EOF'
+a=$'\303\251' ; echo ${#a}
+EOF
+)
+[ "$res" = '1' ] || err $LINENO
+
+res=$($com << 'EOF'
+a=$'\303'$'\251' ; echo ${#a}
+EOF
+)
+[ "$res" = '1' ] || err $LINENO
+
+res=$($com <<< "printf '\uffffffff'")
+[ "$res" = $'\357\277\277ffff' ] || err $LINENO
+
 rm -f $tmp-*
 echo $0 >> ./ok
 exit
