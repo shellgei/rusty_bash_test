@@ -77,11 +77,14 @@ EOF
 )
 [ "$res" = '1' ] || err $LINENO
 
-res=$($com << 'EOF'
-a=$'\303'$'\251' ; echo ${#a}
-EOF
-)
-[ "$res" = '1' ] || err $LINENO
+### Not work on Bash 3 (mac)
+if [ $(uname) = Linux ] ; then
+	res=$($com <<- 'EOF'
+	a=$'\303'$'\251' ; echo ${#a}
+	EOF
+	)
+	[ "$res" = '1' ] || err $LINENO
+fi
 
 res=$($com <<< "printf '\uffffffff'")
 [ "$res" = $'\357\277\277ffff' ] || err $LINENO
