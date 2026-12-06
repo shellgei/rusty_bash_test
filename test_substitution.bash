@@ -3,7 +3,7 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 
 err () {
-	echo $0 >> ./error
+	echo $0 LINE: $1 >> ./error
 	echo "ERROR!" FILE: $0, LINENO: $1
 	rm -f $tmp-*
 	exit 1

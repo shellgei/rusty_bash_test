@@ -38,7 +38,7 @@ cd "$test_dir"
 ./test_parameters.bash nobuild "$repo_dir" &
 ./test_glob.bash nobuild "$repo_dir" &
 ./test_ansi_c_quoting.bash nobuild "$repo_dir" &
-./test_fixed.bash nobuild "$repo_dir" &
+bash ./test_fixed.bash nobuild "$repo_dir" &
 ./test_param_substitutions.bash nobuild "$repo_dir" &
 ./test_array.bash nobuild "$repo_dir" &
 ./test_fixed_v1.2.0.bash nobuild "$repo_dir" &

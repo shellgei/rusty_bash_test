@@ -2,8 +2,14 @@
 # SPDX-FileCopyrightText: 2025 Ryuichi Ueda ryuichiueda@gmail.com
 # SPDX-License-Identifier: GPL-3.0-or-later
 
+if [ "${BASH_VERSION:0:1}" -lt 5 ] ; then
+	echo "Run on Bash 5 or later" >&2
+	echo $0 LINE: $LINENO >> ./error
+	exit 1
+fi
+
 err () {
-	echo $0 >> ./error
+	echo $0 LINE: $1 >> ./error
 	echo "ERROR!" FILE: $0, LINENO: $1
 	rm -f $tmp-*
 	exit 1
@@ -82,12 +88,6 @@ res=$($com <<< "printf '\uffffffff'")
 
 res=$($com <<< "printf '%.4f\n' 1")
 [ "$res" = "1.0000" ] || err $LINENO
-
-if [ "${BASH_VERSION:0:1}" -lt 5 ] ; then
-	rm -f $tmp-*
-	echo $0 >> ./ok
-	exit
-fi
 
 ### Not work on Bash 3 (mac)
 res=$($com <<- 'EOF'
