@@ -83,7 +83,7 @@ res=$($com <<< "printf '\uffffffff'")
 res=$($com <<< "printf '%.4f\n' 1")
 [ "$res" = "1.0000" ] || err $LINENO
 
-if [ "${BASH_VERSION:0:1}" -le 5 ] ; then
+if [ "${BASH_VERSION:0:1}" -lt 5 ] ; then
 	rm -f $tmp-*
 	echo $0 >> ./ok
 	exit
