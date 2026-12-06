@@ -58,7 +58,7 @@ bash ./test_fixed.bash nobuild "$repo_dir" &
 
 wait 
 
-head ./ok ./error
+head -n 100 ./ok ./error
 
 [ $(cat ./error | wc -l) == "0" ]  || err $LINENO
 

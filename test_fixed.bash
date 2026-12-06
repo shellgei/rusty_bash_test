@@ -90,19 +90,27 @@ res=$($com <<< "printf '%.4f\n' 1")
 [ "$res" = "1.0000" ] || err $LINENO
 
 ### Not work on Bash 3 (mac)
-res=$($com <<- 'EOF'
+res=$($com << 'EOF'
 a=$'\303'$'\251' ; echo ${#a}
 EOF
 )
 [ "$res" = '1' ] || err $LINENO
 
-res=$($com <<- 'EOF'
+res=$($com << 'EOF'
 A=あ
 B=$'\x81'
 case $A in *$B*) echo match ;; esac
 EOF
 )
 [ "$res" = 'match' ] || err $LINENO
+
+res=$($com << 'EOF'
+euro=$'\xe2\x82\xac'
+o202=$'\x82'
+echo "${euro##*$o202}" | xxd -ps
+EOF
+)
+[ "$res" = 'ac0a' ] || err $LINENO
 
 rm -f $tmp-*
 echo $0 >> ./ok
