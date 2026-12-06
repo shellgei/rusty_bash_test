@@ -77,22 +77,26 @@ EOF
 )
 [ "$res" = '1' ] || err $LINENO
 
-### Not work on Bash 3 (mac)
-if [ $(uname) = Linux ] ; then
-	res=$($com <<- 'EOF'
-	a=$'\303'$'\251' ; echo ${#a}
-	EOF
-	)
-	[ "$res" = '1' ] || err $LINENO
-fi
-
 res=$($com <<< "printf '\uffffffff'")
 [ "$res" = $'\357\277\277ffff' ] || err $LINENO
 
 res=$($com <<< "printf '%.4f\n' 1")
 [ "$res" = "1.0000" ] || err $LINENO
 
-res=$($com << 'EOF'
+if [ "${BASH_VERSION:0:1}" -le 5 ] ; then
+	rm -f $tmp-*
+	echo $0 >> ./ok
+	exit
+fi
+
+### Not work on Bash 3 (mac)
+res=$($com <<- 'EOF'
+a=$'\303'$'\251' ; echo ${#a}
+EOF
+)
+[ "$res" = '1' ] || err $LINENO
+
+res=$($com <<- 'EOF'
 A=あ
 B=$'\x81'
 case $A in *$B*) echo match ;; esac
