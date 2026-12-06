@@ -89,6 +89,9 @@ fi
 res=$($com <<< "printf '\uffffffff'")
 [ "$res" = $'\357\277\277ffff' ] || err $LINENO
 
+res=$($com <<< "printf '%.4f\n' 1")
+[ "$res" = "1.0000" ] || err $LINENO
+
 rm -f $tmp-*
 echo $0 >> ./ok
 exit
