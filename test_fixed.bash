@@ -92,6 +92,14 @@ res=$($com <<< "printf '\uffffffff'")
 res=$($com <<< "printf '%.4f\n' 1")
 [ "$res" = "1.0000" ] || err $LINENO
 
+res=$($com << 'EOF'
+A=あ
+B=$'\x81'
+case $A in *$B*) echo match ;; esac
+EOF
+)
+[ "$res" = 'match' ] || err $LINENO
+
 rm -f $tmp-*
 echo $0 >> ./ok
 exit
