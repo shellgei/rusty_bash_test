@@ -125,6 +125,32 @@ res=$($com <<< 'function /a { echo hoge ; }; /a')
 res=$($com <<< 'foo-a () { echo hoge ; }; foo-a')
 [ "$res" = 'hoge' ] || err $LINENO
 
+res=$(LANG=C $com << 'EOF'
+cat <<FIN <<FIN <<FIN <<FIN <<FIN <<FIN <<FIN <<FIN <<FIN <<FIN <<FIN <<FIN <<FIN <<FIN <<FIN <<FIN <<FIN
+FIN
+FIN
+FIN
+FIN
+FIN
+FIN
+FIN
+FIN
+FIN
+FIN
+FIN
+FIN
+FIN
+FIN
+FIN
+FIN
+FIN
+
+echo NG
+EOF
+)
+[ $? -eq 2 ] || err $LINENO
+[ "$res" = "" ] || err $LINENO
+
 rm -f $tmp-*
 echo $0 >> ./ok
 exit
