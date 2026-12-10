@@ -119,6 +119,9 @@ EOF
 )
 [ "$(echo $res | awk '{print $4}')" = '$'\''5\247@3\231+\306S8\237\242\352\263'\'':' ] || err $LINENO
 
+res=$($com <<< 'function /a { echo hoge ; }; /a')
+[ "$res" = 'hoge' ] || err $LINENO
+
 rm -f $tmp-*
 echo $0 >> ./ok
 exit
