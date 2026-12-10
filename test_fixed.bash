@@ -151,6 +151,31 @@ EOF
 [ $? -eq 2 ] || err $LINENO
 [ "$res" = "" ] || err $LINENO
 
+res=$( $com << 'EOF'
+foo() { echo OK; }
+export -f foo
+env | grep 'foo%%'
+EOF
+)
+[ $? -eq 0 ] || err $LINENO
+
+res=$( $com << 'EOF'
+foo() { echo OK; }
+export -f foo
+unset -f foo
+env | grep 'foo%%'
+EOF
+)
+[ $? -eq 1 ] || err $LINENO
+
+res=$( $com << EOF
+foo() { echo OK; }
+export -f foo
+$com -c foo
+EOF
+)
+[ "$res" = "OK" ] || err $LINENO
+
 rm -f $tmp-*
 echo $0 >> ./ok
 exit
