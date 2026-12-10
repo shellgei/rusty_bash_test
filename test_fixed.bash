@@ -122,6 +122,9 @@ EOF
 res=$($com <<< 'function /a { echo hoge ; }; /a')
 [ "$res" = 'hoge' ] || err $LINENO
 
+res=$($com <<< 'foo-a () { echo hoge ; }; foo-a')
+[ "$res" = 'hoge' ] || err $LINENO
+
 rm -f $tmp-*
 echo $0 >> ./ok
 exit
