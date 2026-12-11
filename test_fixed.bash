@@ -112,8 +112,74 @@ EOF
 )
 [ "$res" = 'ac0a' ] || err $LINENO
 
-res=$($com <<< "LANG=C printf '\Uff'")
-[ "$res" = '\u00FF' ] || err $LINENO
+if [ "$(uname)" = "Linux" ] ; then
+	res=$($com <<< "LANG=C printf '\Uff'")
+	[ "$res" = '\u00FF' ] || err $LINENO
+fi
+
+res=$($com << 'EOF' 2>&1
+a=$'\065\247\100\063\231\053\306\123\070\237\242\352\263'
+$a
+EOF
+)
+[ "$(echo $res | awk '{print $4}')" = '$'\''5\247@3\231+\306S8\237\242\352\263'\'':' ] || err $LINENO
+
+res=$($com <<< 'function /a { echo hoge ; }; /a')
+[ "$res" = 'hoge' ] || err $LINENO
+
+res=$($com <<< 'foo-a () { echo hoge ; }; foo-a')
+[ "$res" = 'hoge' ] || err $LINENO
+
+res=$(LANG=C $com << 'EOF'
+cat <<FIN <<FIN <<FIN <<FIN <<FIN <<FIN <<FIN <<FIN <<FIN <<FIN <<FIN <<FIN <<FIN <<FIN <<FIN <<FIN <<FIN
+FIN
+FIN
+FIN
+FIN
+FIN
+FIN
+FIN
+FIN
+FIN
+FIN
+FIN
+FIN
+FIN
+FIN
+FIN
+FIN
+FIN
+
+echo NG
+EOF
+)
+[ $? -eq 2 ] || err $LINENO
+[ "$res" = "" ] || err $LINENO
+
+res=$( $com << 'EOF'
+foo() { echo OK; }
+export -f foo
+env | grep 'foo%%'
+EOF
+)
+[ $? -eq 0 ] || err $LINENO
+
+res=$( $com << 'EOF'
+foo() { echo OK; }
+export -f foo
+unset -f foo
+env | grep 'foo%%'
+EOF
+)
+[ $? -eq 1 ] || err $LINENO
+
+res=$( $com << EOF
+foo() { echo OK; }
+export -f foo
+$com -c foo
+EOF
+)
+[ "$res" = "OK" ] || err $LINENO
 
 rm -f $tmp-*
 echo $0 >> ./ok
