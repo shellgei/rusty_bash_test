@@ -112,6 +112,9 @@ EOF
 )
 [ "$res" = 'ac0a' ] || err $LINENO
 
+res=$($com <<< "LANG=C printf '\Uff'")
+[ "$res" = '\u00FF' ] || err $LINENO
+
 rm -f $tmp-*
 echo $0 >> ./ok
 exit
